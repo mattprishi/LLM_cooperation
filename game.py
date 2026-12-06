@@ -23,9 +23,10 @@ def settle_round(economy, actions):
 
     global_success = actions.count("G") >= 4
     local_success = [team.count("L") >= 2 for team in (actions[:3], actions[3:])]
-    global_payoff = GLOBAL_BONUS[economy] if global_success else 0
+    global_payoff = GLOBAL_BONUS[economy] if global_success else 0.0
+    # Keep the original JSON representation of payoffs in the agents' history.
     payoffs = [
-        int(action == "K") + 2 * local_success[seat // 3] + global_payoff
+        (1 if action == "K" else 0.0) + (2 if local_success[seat // 3] else 0.0) + global_payoff
         for seat, action in enumerate(actions)
     ]
     return {
